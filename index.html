@@ -661,19 +661,66 @@
 
     map.createPane('labels').style.zIndex = 250;
     map.getPane('labels').style.pointerEvents = 'none';
-    const labels = countries.features.map(({ properties: p }) => ({
-      minZoom: p.z,
-      marker: L.marker([p.y, p.x], {
-        pane: 'labels',
-        interactive: false,
-        keyboard: false,
-        icon: L.divIcon({ className: 'country-label', html: '<span>' + p.name + '</span>', iconSize: [0, 0] })
-      })
-    }));
+    // Wine countries claim space first, then whatever Natural Earth shows earliest
+    const wineCountries = new Set(regions.map(r => r.country));
+    const measure = document.createElement('canvas').getContext('2d');
+    measure.font = '600 10.5px ' + getComputedStyle(document.body).fontFamily;
+    const labels = countries.features.map(({ properties: p, geometry }) => {
+      const name = p.name === 'United States of America' ? 'USA' : p.name; // match the country chip
+      const text = name.toUpperCase();
+      return {
+        minZoom: p.z,
+        isWine: wineCountries.has(name),
+        home: L.latLng(p.y, p.x),
+        width: measure.measureText(text).width + text.length * 0.84, // 0.08em letter-spacing
+        polygons: geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates,
+        marker: L.marker([p.y, p.x], {
+          pane: 'labels',
+          interactive: false,
+          keyboard: false,
+          icon: L.divIcon({ className: 'country-label', html: '<span>' + name + '</span>', iconSize: [0, 0] })
+        })
+      };
+    }).sort((a, b) => b.isWine - a.isWine || a.minZoom - b.minZoom);
+
+    // Even-odd ray cast across all rings, so holes count as outside
+    const contains = (polygons, { lng, lat }) => {
+      let inside = false;
+      for (const ring of polygons.flat()) {
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+          const [xi, yi] = ring[i], [xj, yj] = ring[j];
+          if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+        }
+      }
+      return inside;
+    };
+    const overlaps = (a, b) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
+    const box = (c, halfW, halfH) => ({ x1: c.x - halfW, x2: c.x + halfW, y1: c.y - halfH, y2: c.y + halfH });
+    // Positions to try, nearest to the country's own label point first
+    const offsets = [];
+    for (let x = -60; x <= 60; x += 15) for (let y = -45; y <= 45; y += 15) offsets.push(L.point(x, y));
+    offsets.sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y));
+
     const updateDetail = () => {
       const zoom = map.getZoom();
-      for (const { minZoom, marker } of labels) {
-        if (zoom >= minZoom) marker.addTo(map); else marker.remove();
+      // 10px covers the largest (selected) pin, so labels hold still as filters change
+      const taken = Object.values(markers).map(m => box(map.project(m.getLatLng(), zoom), 10, 10));
+      for (const label of labels) {
+        let spot = null;
+        if (zoom >= label.minZoom) {
+          const home = map.project(label.home, zoom);
+          for (const offset of offsets) {
+            const point = home.add(offset);
+            const area = box(point, label.width / 2 + 3, 8);
+            if (taken.some(t => overlaps(area, t))) continue;
+            const latLng = map.unproject(point, zoom);
+            if ((offset.x || offset.y) && !contains(label.polygons, latLng)) continue;
+            spot = latLng;
+            taken.push(area);
+            break;
+          }
+        }
+        if (spot) label.marker.setLatLng(spot).addTo(map); else label.marker.remove();
       }
       if (zoom >= 5) rivers.addTo(map); else rivers.remove();
     };
