@@ -28,7 +28,7 @@
       "mornington-peninsula": "Victoria, just south of Melbourne. Cool maritime climate. Premium Pinot Noir with high acidity and red fruit; elegant, fragrant style.",
       "martinborough": "Wairarapa, North Island NZ. Cool to moderate climate. Premium Pinot Noir with high acidity and red fruit.",
       "marlborough": "South Island NZ. Cool, sunny climate. Pinot Noir at high volume — medium-bodied with red fruit. Better known for Sauvignon Blanc.",
-      "central-otago": "South Island NZ — the world's southernmost wine region. Cool, dry continental climate (rare in NZ). Premium Pinot Noir of outstanding quality with concentrated red and dark cherry fruit."
+      "central-otago": "South Island NZ — one of the world's southernmost wine regions. Cool, dry continental climate (rare in NZ). Premium Pinot Noir of outstanding quality with concentrated red and dark cherry fruit."
     }
   },
 
@@ -78,9 +78,9 @@
     "regions": ["alsace","mosel","rheingau","pfalz","clare-valley","eden-valley"],
     "styleByRegion": {
       "alsace": "Alsace, France. Bordering Germany; cool climate (rain shadow of the Vosges keeps it dry and sunny). Riesling here is typically dry, full-bodied, intensely aromatic with citrus, stone fruit and floral notes; high acidity. Top sites are designated Alsace Grand Cru.",
-      "mosel": "Northernmost German region; steep slopes above the Mosel river. Cool climate. Riesling here is typically light-bodied with low alcohol and high acidity, often off-dry to medium-sweet (Kabinett, Spätlese), with delicate green apple, lemon and floral character; outstanding ageing potential.",
+      "mosel": "One of Germany's most northerly regions; steep slopes above the Mosel river. Cool climate. Riesling here is typically light-bodied with low alcohol and high acidity, often off-dry to medium-sweet (Kabinett, Spätlese), with delicate green apple, lemon and floral character; outstanding ageing potential.",
       "rheingau": "South-facing slopes along the Rhine. Slightly warmer than the Mosel. Premium Riesling — typically more body and ripeness than Mosel; often dry (Trocken) or off-dry, with citrus, stone fruit and honey character; outstanding ageing potential.",
-      "pfalz": "Warmer German region south of the Rheingau. Riesling here is fuller-bodied and riper, often dry, with stone fruit and tropical fruit notes.",
+      "pfalz": "Towards the French border, sheltered by mountains to the west, with a dry, sunny climate. Riesling here is typically dry and medium-bodied, similar in style to Alsace.",
       "clare-valley": "South Australia at high altitude. Cool nights despite warm days. Premium dry Riesling with high acidity, intense citrus (lime) and floral notes; ages outstandingly with petrol/honey development.",
       "eden-valley": "South Australia, near the Barossa, at high altitude. Cool to moderate. Premium dry Riesling with high acidity and citrus/floral notes; ages outstandingly."
     }
@@ -155,9 +155,11 @@
     "agingNote": "Very good or outstanding examples can age",
     "winemaking": ["Many harvest options", "Dry to sweet", "Light- to full-bodied", "Unoaked or oaked", "Sometimes blended (Sauvignon Blanc)"],
     "blendingNotes": "Often blended with Sauvignon Blanc in Bordeaux for both dry whites and sweet Sauternes. Sémillon contributes body, weight and ageing capacity to the blend.",
-    "regions": ["bordeaux","sauternes","hunter-valley","barossa-valley"],
+    "regions": ["bordeaux","graves","pessac-leognan","sauternes","hunter-valley","barossa-valley"],
     "styleByRegion": {
       "bordeaux": "Used in Bordeaux's dry whites at the regional Bordeaux AOC level (and at premium level in Graves and Pessac-Léognan), blended with Sauvignon Blanc. Sémillon contributes body, weight and ageing capacity.",
+      "graves": "Left Bank, south of the city of Bordeaux. Blended with Sauvignon Blanc in dry whites, adding body and ageing potential.",
+      "pessac-leognan": "High-quality appellation within Graves. Blended with Sauvignon Blanc in premium dry whites, often matured in oak; adds body and ageing potential.",
       "sauternes": "Top sweet wine appellation south of the city of Bordeaux. Sémillon-dominant blend with Sauvignon Blanc, from grapes affected by botrytis/noble rot — morning mists from the Ciron river meeting the warmer Garonne create the necessary conditions. Concentrated, sweet, full-bodied with honey, marmalade and dried-fruit notes; outstanding ageing potential.",
       "hunter-valley": "New South Wales. Famous for distinctive long-lived dry Sémillon — picked early at low alcohol, unoaked, with high acidity and citrus/green apple in youth, developing toast, honey and hazelnut with extended bottle age.",
       "barossa-valley": "South Australia. Sémillon here produces fuller-bodied, riper styles than Hunter; can be oaked."
@@ -220,8 +222,8 @@
     "styleByRegion": {
       "south-of-france-pgi": "High-volume varietal Sauvignon Blanc from Pays d'Oc IGP. Warm climate gives ripe, fruit-forward, soft styles for everyday drinking.",
       "loire": "Cool to moderate northern French river valley. Sauvignon Blanc is the signature white grape of the eastern Loire (Sancerre, Pouilly-Fumé) and central Loire (Touraine).",
-      "sancerre": "Top Loire Sauvignon Blanc AOC, on the eastern bank of the Loire. Cool climate gives high acidity, citrus, stone fruit and herbaceous/grassy notes, sometimes with a flinty mineral character.",
-      "pouilly-fume": "Loire Sauvignon Blanc AOC opposite Sancerre on the western bank. Similar style to Sancerre, often noted for a smoky/flinty character (the 'fumé' in the name).",
+      "sancerre": "Top Loire Sauvignon Blanc AOC, on the western bank of the Loire. Cool climate gives high acidity, citrus, stone fruit and herbaceous/grassy notes, sometimes with a flinty mineral character.",
+      "pouilly-fume": "Loire Sauvignon Blanc AOC opposite Sancerre on the eastern bank. Similar style to Sancerre, often noted for a smoky/flinty character (the 'fumé' in the name).",
       "touraine": "Central Loire AOC. Lighter, more affordable Sauvignon Blanc with high acidity, citrus and herbaceous notes.",
       "bordeaux": "Sauvignon Blanc is used in Bordeaux's dry whites at the regional Bordeaux AOC level, often blended with Sémillon.",
       "graves": "Left Bank south of the city of Bordeaux. Sauvignon Blanc-Sémillon dry white blends; medium- to full-bodied, often oak-aged.",
@@ -250,21 +252,21 @@
     },
     "climate": ["cool", "moderate"],
     "primaryAromas": ["pear", "lemon", "peach", "banana", "mango"],
-    "primaryAromasNote": "Two key styles produced. Light Italian style ('Pinot Grigio'): dry, medium to high acidity, light-bodied, simple — green fruit (pear) and citrus (lemon). Richer Alsatian style ('Pinot Gris'): dry, off-dry or medium, medium acidity, full-bodied, complex — stone fruit (peach) and tropical fruit (banana, mango).",
+    "primaryAromasNote": "Two key styles produced. Light Italian style ('Pinot Grigio'): dry, medium to high acidity, light-bodied, simple — green fruit (pear) and citrus (lemon). Richer Alsatian style ('Pinot Gris'): dry, off-dry or medium, medium acidity, medium- to full-bodied, complex — stone fruit (peach) and tropical fruit (banana, mango).",
     "agedAromas": ["honey", "ginger"],
     "agingNote": "Very good or outstanding examples can age",
     "winemaking": [
       "Two key styles produced",
       "Typically unoaked",
       "Italian style: dry, medium to high acidity, light-bodied, simple",
-      "Alsatian style: dry / off-dry / medium, medium acidity, full-bodied, complex"
+      "Alsatian style: dry / off-dry / medium, medium acidity, medium- to full-bodied, complex"
     ],
     "regions": ["veneto", "delle-venezie", "friuli-venezia-giulia", "alsace"],
     "styleByRegion": {
       "veneto": "Italy IGT/IGP. High-volume Pinot Grigio in the Italian style — dry, light-bodied, simple, with fresh pear and lemon character; for early drinking.",
-      "delle-venezie": "Italian DOC covering Veneto, Friuli-Venezia Giulia and Trentino-Alto Adige. The largest premium origin for Italian-style Pinot Grigio — dry, light-bodied, simple to medium-complex, with green fruit and citrus.",
-      "friuli-venezia-giulia": "North-east Italy. Cooler than Veneto. Premium Pinot Grigio with more concentration and complexity than basic Italian-style Pinot Grigio.",
-      "alsace": "France. Cool climate, dry and sunny (rain shadow of the Vosges). 'Pinot Gris' here is full-bodied and complex — dry, off-dry or medium, with stone fruit and tropical fruit; can be made in concentrated late-harvest 'Vendanges Tardives' styles. Top sites are Alsace Grand Cru."
+      "delle-venezie": "North-east Italy, with many wines from Veneto. High-volume, inexpensive Pinot Grigio — dry, light-bodied, unoaked and simple, with green fruit, citrus and a short finish. Usually acceptable to good quality.",
+      "friuli-venezia-giulia": "North-east Italy. Cooler than Veneto. Premium Pinot Grigio, fuller-bodied and more complex than basic Italian-style Pinot Grigio.",
+      "alsace": "France. Cool climate, dry and sunny (rain shadow of the Vosges). 'Pinot Gris' here is medium- to full-bodied and complex — dry, off-dry or medium, with stone fruit and tropical fruit; can be made in concentrated late-harvest 'Vendanges Tardives' styles. Top sites are Alsace Grand Cru."
     }
   },
 
@@ -361,10 +363,16 @@
     "agingNote": "Very good or outstanding examples can age",
     "winemaking": ["Single varietal or blended","Simple or complex","Light- to full-bodied","Oaked or unoaked"],
     "blendingNotes": "Often blended with high-tannin varieties such as Cabernet Sauvignon — to lower tannin and acidity levels, to make wines ready to drink at an earlier age, and to add red-fruit flavours to blends.",
-    "regions": ["south-of-france-pgi","bordeaux","saint-emilion","pomerol","california","napa-valley","sonoma","central-valley-chile","stellenbosch","margaret-river","hawkes-bay"],
+    "regions": ["south-of-france-pgi","bordeaux","medoc","haut-medoc","pauillac","margaux","graves","pessac-leognan","saint-emilion","pomerol","california","napa-valley","sonoma","central-valley-chile","stellenbosch","margaret-river","hawkes-bay"],
     "styleByRegion": {
-      "south-of-france-pgi": "High-volume varietal Merlot from Pays d'Oc IGP. Warm climate gives ripe, fruit-forward, soft, simple wines for everyday drinking.",
-      "bordeaux": "Used at the regional Bordeaux AOC level for entry-level reds, typically blended with Cabernet Sauvignon. Soft, fruit-forward and ready to drink earlier than wines from the named appellations.",
+      "south-of-france-pgi": "Widely planted in the warm south of France, typically labelled Pays d'Oc IGP. Single-varietal Merlot at all quality levels, plus blends with Cabernet Sauvignon, Grenache and Syrah.",
+      "bordeaux": "Used at the regional Bordeaux AOC level for entry-level reds, typically Merlot-dominated blends with Cabernet Sauvignon. Soft, fruit-forward and ready to drink earlier than wines from the named appellations.",
+      "medoc": "Left Bank. Merlot is usually part of the blend, but Cabernet Sauvignon is typically dominant.",
+      "haut-medoc": "Left Bank, north of the city of Bordeaux. Merlot is usually part of the blend, but Cabernet Sauvignon is typically dominant.",
+      "pauillac": "Commune within Haut-Médoc. Merlot plays a supporting role in Cabernet Sauvignon-dominant blends.",
+      "margaux": "Commune within Haut-Médoc. Merlot plays a supporting role in Cabernet Sauvignon-dominant blends.",
+      "graves": "Left Bank, south of the city of Bordeaux. Merlot is usually part of the red blend, but Cabernet Sauvignon is typically dominant.",
+      "pessac-leognan": "High-quality appellation within Graves. Merlot plays a supporting role in Cabernet Sauvignon-dominant reds.",
       "saint-emilion": "Right Bank Bordeaux. Merlot-dominant blends (typically with Cabernet Franc and a smaller amount of Cabernet Sauvignon). Medium- to full-bodied, plump and rounded with red and black fruit; very good to outstanding examples can age. Saint-Émilion has its own Grand Cru Classé classification.",
       "pomerol": "Right Bank Bordeaux. Predominantly Merlot, with small amounts of Cabernet Franc. Concentrated, plush and full-bodied with intense plum and blackberry fruit; outstanding ageing potential.",
       "california": "State-wide California GI. Warm climate produces ripe, soft, fruit-forward Merlot; oak maturation common. Available at all price points.",
@@ -389,11 +397,11 @@
     "agedAromas": ["dried fruit","earth","forest floor"],
     "agingNote": "Very good or outstanding examples can age",
     "winemaking": ["Single varietal or blended","Simple or complex","Medium- to full-bodied","Oak maturation is common"],
-    "blendingNotes": "Often blended with varieties with lower tannin and acidity levels such as Merlot — to balance a wine's acidity if it is too low, and to add tannin to wine for a particular style.",
+    "blendingNotes": "Often blended with other varieties such as Merlot, which soften its high tannin and acidity. This matters most in cooler vintages in moderate climates such as Bordeaux, where Cabernet Sauvignon can struggle to ripen.",
     "regions": ["south-of-france-pgi","bordeaux","medoc","haut-medoc","pauillac","margaux","graves","pessac-leognan","california","napa-valley","oakville","rutherford","calistoga","sonoma","central-valley-chile","maipo-valley","colchagua-valley","stellenbosch","coonawarra","margaret-river","hawkes-bay"],
     "styleByRegion": {
       "south-of-france-pgi": "High-volume Pays d'Oc IGP Cabernet. Warm climate gives ripe, fruit-forward, simple, fruity styles for everyday drinking; usually unoaked or lightly oaked.",
-      "bordeaux": "Used at the regional Bordeaux AOC level for entry-level reds, typically blended with Merlot. Lighter and earlier-drinking than the named appellations.",
+      "bordeaux": "Used at the regional Bordeaux AOC level for entry-level reds, in blends that are typically Merlot-dominated. Lighter and earlier-drinking than the named appellations.",
       "medoc": "Left Bank, northern Médoc peninsula. Cabernet-dominant Bordeaux blends; good quality, generally a step below Haut-Médoc and the named communes.",
       "haut-medoc": "Better-quality Left Bank zone south of the Médoc AOC. Cabernet Sauvignon-dominant Bordeaux blends; home to many Cru Bourgeois and Grand Cru Classé châteaux.",
       "pauillac": "Top Haut-Médoc commune. Full-bodied, high-tannin, high-acid Cabernet-dominant blends with intense blackcurrant fruit; oak ageing adds vanilla, cedar and toast. Outstanding quality and great ageing potential. Many Grand Cru Classé châteaux.",
@@ -763,14 +771,14 @@
     "name": "Montepulciano",
     "kind": "black",
     "syllabus": { "chapter": "23", "session": 6, "learningOutcome": 4, "category": "regional" },
-    "characteristics": { "acidity": "medium to high", "tannin": "medium", "body": "medium- to full-bodied", "sweetness": "dry" },
+    "characteristics": { "acidity": "medium", "tannin": "high", "body": "medium- to full-bodied", "sweetness": "dry" },
     "climate": ["warm"],
-    "primaryAromas": ["plum", "blackberry"],
-    "primaryAromasNote": "Black fruit (plum, blackberry). [Verify against textbook chapter 23 — not covered in the L2E06 lesson PDF.]",
-    "winemaking": ["Often blended", "Medium- to full-bodied", "Oaked or unoaked"],
+    "primaryAromas": ["black plum", "black cherry"],
+    "primaryAromasNote": "Black fruit (black plum, black cherry). Deeply coloured.",
+    "winemaking": ["Much is simple, fruity and for early drinking", "More concentrated wines may be matured for a short time in oak"],
     "regions": ["montepulciano-d-abruzzo"],
     "styleByRegion": {
-      "montepulciano-d-abruzzo": "Abruzzo DOC, central Italy on the Adriatic coast. Medium- to full-bodied red from the Montepulciano grape (NOT to be confused with Tuscany's Vino Nobile di Montepulciano, which is Sangiovese-based). Soft, approachable, with black fruit; often good value."
+      "montepulciano-d-abruzzo": "Abruzzo DOC, central Italy on the Adriatic coast. Medium- to full-bodied red from the Montepulciano grape (NOT to be confused with Tuscany's Vino Nobile di Montepulciano, which is Sangiovese-based). Deeply coloured, with high tannin and black fruit. High volumes of inexpensive, simple wine for early drinking."
     }
   },
   {
@@ -778,7 +786,7 @@
     "name": "Meunier",
     "alternateName": "Pinot Meunier",
     "kind": "black",
-    "syllabus": { "chapter": "26", "session": 7, "learningOutcome": 5, "category": "sparkling" },
+    "syllabus": { "chapter": "24", "session": 7, "learningOutcome": 5, "category": "sparkling" },
     "characteristics": { "acidity": "high", "tannin": "low", "body": "light- to medium-bodied", "sweetness": "dry" },
     "climate": ["cool"],
     "primaryAromas": ["red apple", "lemon"],
@@ -794,15 +802,15 @@
     "id": "glera",
     "name": "Glera",
     "kind": "white",
-    "syllabus": { "chapter": "26", "session": 7, "learningOutcome": 5, "category": "sparkling" },
-    "characteristics": { "acidity": "medium to high", "body": "light-bodied", "sweetness": "off-dry" },
+    "syllabus": { "chapter": "24", "session": 7, "learningOutcome": 5, "category": "sparkling" },
+    "characteristics": { "acidity": "medium to high", "body": "light- to medium-bodied", "sweetness": "off-dry" },
     "climate": ["moderate"],
-    "primaryAromas": ["apple", "pear"],
-    "primaryAromasNote": "Glera's character is fresh apple and pear with floral notes; the Tank Method (Charmat) preserves these primary fruit aromas rather than developing autolytic complexity.",
+    "primaryAromas": ["pear", "melon", "blossom"],
+    "primaryAromasNote": "Glera's character is fresh pear and melon with floral (blossom) notes; the Tank Method (Charmat) preserves these primary fruit aromas rather than developing autolytic complexity.",
     "winemaking": ["Tank Method (second fermentation in pressurised tank)", "Bottled under pressure to preserve fresh fruit", "Made for early drinking — does not benefit from ageing"],
     "regions": ["prosecco"],
     "styleByRegion": {
-      "prosecco": "The grape of Prosecco DOC (Veneto/Friuli). Light-bodied sparkling, off-dry to dry, with apple and pear. Charmat Method preserves primary fruit. Made for early drinking."
+      "prosecco": "The grape of Prosecco DOC (Veneto/Friuli). Light- to medium-bodied sparkling, dry or off-dry, with pear, melon and blossom. Charmat Method preserves primary fruit. Made for early drinking."
     }
   },
   {
@@ -810,15 +818,15 @@
     "name": "Muscat",
     "alternateName": "Moscato / Muscat Blanc à Petits Grains",
     "kind": "white",
-    "syllabus": { "chapter": "26", "session": 7, "learningOutcome": 5, "category": "sparkling" },
+    "syllabus": { "chapter": "24", "session": 7, "learningOutcome": 5, "category": "sparkling" },
     "characteristics": { "acidity": "medium to high", "body": "light-bodied", "sweetness": "sweet" },
     "climate": ["moderate", "warm"],
-    "primaryAromas": ["grape", "orange blossom", "rose"],
-    "primaryAromasNote": "One of the few grapes whose wine smells distinctly like fresh grapes. Highly aromatic with floral (rose, orange blossom) and fresh-grape character.",
-    "winemaking": ["Asti DOCG: Tank Method, fermentation stopped early — sweet, low-alcohol, lightly sparkling", "Moscato d'Asti: lightly sparkling (frizzante), even lower alcohol", "Also made as fortified sweet wine (e.g. Muscat de Beaumes-de-Venise)"],
+    "primaryAromas": ["blossom", "grape", "peach", "pear"],
+    "primaryAromasNote": "One of the few grapes whose wine smells distinctly like fresh grapes. Highly aromatic with floral (blossom), grape, peach and pear character.",
+    "winemaking": ["Asti DOCG: Tank Method, fermentation stopped early — sweet, low-alcohol, usually fully sparkling", "Moscato d'Asti: lightly sparkling (frizzante), even lower alcohol", "Also made as fortified sweet wine (e.g. Muscat de Beaumes-de-Venise)"],
     "regions": ["asti"],
     "styleByRegion": {
-      "asti": "Piedmont DOCG. Sweet, lightly sparkling, low-alcohol. Tank Method with fermentation stopped early to retain natural grape sugar. Intensely grapey and floral; balanced by high acidity. Made for early drinking."
+      "asti": "Piedmont DOCG. Sweet, usually fully sparkling, low-alcohol. Tank Method with fermentation stopped early to retain natural grape sugar. Intensely grapey and floral; balanced by high acidity. Made for early drinking."
     }
   }
 ]
