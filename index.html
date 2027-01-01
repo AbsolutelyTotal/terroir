@@ -474,7 +474,8 @@
   }
   .leaflet-tooltip-top:before { border-top-color: rgba(42, 14, 21, 0.92); }
 
-  #map { background: #262932; }
+  #map { background: #c2c8ca; }            /* sea colour of the street map */
+  #map.fallback { background: #262932; }   /* sea colour of the Natural Earth map */
   .country-label span {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -588,8 +589,6 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"
-  integrity="sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k=" crossorigin=""></script>
 <script>
 (async function () {
   let grapes, regions, labelTerms;
@@ -622,12 +621,125 @@
   // ---- Map ----
   const map = L.map('map', { worldCopyJump: true, zoomControl: true }).setView([25, 10], 2);
   map.setMinZoom(2).setMaxZoom(10);
-  loadBasemap();
+  loadStreetMap().catch(e => {
+    console.warn('Street map unavailable, using the built-in map:', e.message);
+    return loadBasemap();
+  });
 
-  // Self-hosted Natural Earth basemap (public domain): no tile server, no API key.
+  // Libraries are fetched on demand, as each basemap needs different ones
+  function loadAsset(tag, attrs) {
+    return new Promise((resolve, reject) => {
+      const el = Object.assign(document.createElement(tag), { crossOrigin: 'anonymous' }, attrs);
+      el.onload = resolve;
+      el.onerror = () => reject(new Error('could not load ' + (attrs.src || attrs.href)));
+      document.head.appendChild(el);
+    });
+  }
+
+  // OpenFreeMap "Positron" vector map: free, no API key. Rejects if it can't be shown.
+  async function loadStreetMap() {
+    let layer;
+    let timer;
+    let timedOut = false;
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('timed out')), 15000);
+    });
+    const show = async () => {
+      const [style] = await Promise.all([
+        fetch('https://tiles.openfreemap.org/styles/positron').then(res => {
+          if (!res.ok) throw new Error('style HTTP ' + res.status);
+          return res.json();
+        }),
+        loadAsset('link', {
+          rel: 'stylesheet',
+          href: 'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css',
+          integrity: 'sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK'
+        }),
+        loadAsset('script', {
+          src: 'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js',
+          integrity: 'sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF'
+        }).then(() => loadAsset('script', {
+          src: 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js',
+          integrity: 'sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS'
+        }))
+      ]);
+      if (timedOut) return;
+      layer = L.maplibreGL({ style: adaptStyle(style) });
+      layer.addTo(map); // throws without WebGL
+      const gl = layer.getMaplibreMap();
+      gl.on('styleimagemissing', ({ id }) => {
+        // Transparent square the size of the largest (selected) pin
+        if (id === 'pin-space') gl.addImage(id, { width: 22, height: 22, data: new Uint8Array(22 * 22 * 4) });
+      });
+      // The style can load while the tiles behind it are down, so wait for a real tile
+      await new Promise(resolve => {
+        gl.on('sourcedata', e => { if (e.sourceId === 'openmaptiles' && e.tile) resolve(); });
+      });
+    };
+    try {
+      await Promise.race([show(), timeout]);
+    } catch (e) {
+      timedOut = true;
+      try { if (layer) layer.remove(); } catch { /* never finished starting */ }
+      throw e;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // English-only names, and place names that move aside for the pins
+  function adaptStyle(style) {
+    for (const layer of style.layers) {
+      if (layer.type !== 'symbol') continue;
+      const layout = layer.layout;
+      if (JSON.stringify(layout['text-field'] || '').includes('name:nonlatin')) {
+        layout['text-field'] = ['coalesce', ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']];
+      }
+      if (layer['source-layer'] !== 'place') continue;
+      if (layer.id === 'label_city_capital') {
+        // Their country already carries the same name
+        const sameAsCountry = ['Luxembourg', 'Monaco', 'San Marino', 'Singapore', 'Vatican City'];
+        layer.filter = ['all', layer.filter, ['!', ['in', ['get', 'name_en'], ['literal', sameAsCountry]]]];
+      }
+      delete layout['text-anchor'];
+      delete layout['text-offset'];
+      const isSettlement = /city|town|village/.test(layer.id);
+      // Spots to try in order, in ems; the further ones let Bordeaux sit beside its cluster of pins
+      layout['text-variable-anchor-offset'] = isSettlement
+        ? [0.4, 1.6, 2.6].flatMap(d => [
+            'bottom', [0, -d], 'top', [0, d], 'left', [d, 0], 'right', [-d, 0],
+            'bottom-left', [d, -d], 'bottom-right', [-d, -d], 'top-left', [d, d], 'top-right', [-d, d]
+          ])
+        : ['center', [0, 0], 'bottom', [0, -1], 'top', [0, 1], 'left', [1, 0], 'right', [-1, 0]];
+      layout['text-justify'] = 'auto';
+      layout['icon-optional'] = true; // keep the name even where a pin covers the town's dot
+    }
+    style.sources.pins = {
+      type: 'geojson',
+      data: {
+        type: 'FeatureCollection',
+        features: regions.filter(r => r.center && r.type !== 'country').map(r => ({
+          type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: r.center }
+        }))
+      }
+    };
+    // The top layer claims space first, so this keeps names off the pins Leaflet draws
+    style.layers.push({
+      id: 'pin-space', type: 'symbol', source: 'pins',
+      layout: { 'icon-image': 'pin-space', 'icon-allow-overlap': true, 'icon-padding': 0 }
+    });
+    return style;
+  }
+
+  // Backup: self-hosted Natural Earth basemap (public domain): no tile server, no API key.
   async function loadBasemap() {
     let topo;
+    document.getElementById('map').classList.add('fallback');
     try {
+      await loadAsset('script', {
+        src: 'https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js',
+        integrity: 'sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k='
+      });
       const res = await fetch('data/basemap.json');
       if (!res.ok) throw new Error('HTTP ' + res.status);
       topo = await res.json();
