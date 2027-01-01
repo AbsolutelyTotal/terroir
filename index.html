@@ -474,6 +474,19 @@
   }
   .leaflet-tooltip-top:before { border-top-color: rgba(42, 14, 21, 0.92); }
 
+  #map { background: #262932; }
+  .country-label span {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8a8f9c;
+    text-shadow: 0 0 3px #0e0f12, 0 0 3px #0e0f12;
+  }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 900px) {
     /* Drop the grid: map gets a fixed viewport-relative height, panel grows
@@ -575,6 +588,8 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"
+  integrity="sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k=" crossorigin=""></script>
 <script>
 (async function () {
   let grapes, regions, labelTerms;
@@ -606,11 +621,65 @@
 
   // ---- Map ----
   const map = L.map('map', { worldCopyJump: true, zoomControl: true }).setView([25, 10], 2);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    maxZoom: 18,
-    subdomains: 'abcd'
-  }).addTo(map);
+  map.setMinZoom(2).setMaxZoom(10);
+  loadBasemap();
+
+  // Self-hosted Natural Earth basemap (public domain): no tile server, no API key.
+  async function loadBasemap() {
+    let topo;
+    try {
+      const res = await fetch('data/basemap.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      topo = await res.json();
+    } catch (e) {
+      console.error('Basemap failed to load', e);
+      return; // pins and panel still work without it
+    }
+    const layer = name => topojson.feature(topo, topo.objects[name]);
+
+    // Sits below the pins (overlayPane, z-index 400) and never takes clicks
+    map.createPane('basemap').style.zIndex = 200;
+    map.getPane('basemap').style.pointerEvents = 'none';
+    const renderer = L.canvas({ pane: 'basemap', padding: 0.5 });
+    const add = (data, style, shift = 0) => L.geoJSON(data, {
+      pane: 'basemap',
+      renderer,
+      interactive: false,
+      style,
+      coordsToLatLng: c => L.latLng(c[1], c[0] + shift),
+      attribution: 'Made with <a href="https://www.naturalearthdata.com/">Natural Earth</a>'
+    }).addTo(map);
+
+    const countries = layer('countries');
+    const lakes = layer('lakes');
+    // Repeat the world either side so wide screens have no empty edges
+    for (const shift of [-360, 0, 360]) {
+      add(countries, { fillColor: '#0e0f12', fillOpacity: 1, color: '#3d414b', weight: 0.8 }, shift);
+      add(lakes, { fillColor: '#262932', fillOpacity: 1, stroke: false }, shift);
+    }
+    const rivers = add(layer('rivers'), { color: '#3a4659', weight: 1, fill: false });
+
+    map.createPane('labels').style.zIndex = 250;
+    map.getPane('labels').style.pointerEvents = 'none';
+    const labels = countries.features.map(({ properties: p }) => ({
+      minZoom: p.z,
+      marker: L.marker([p.y, p.x], {
+        pane: 'labels',
+        interactive: false,
+        keyboard: false,
+        icon: L.divIcon({ className: 'country-label', html: '<span>' + p.name + '</span>', iconSize: [0, 0] })
+      })
+    }));
+    const updateDetail = () => {
+      const zoom = map.getZoom();
+      for (const { minZoom, marker } of labels) {
+        if (zoom >= minZoom) marker.addTo(map); else marker.remove();
+      }
+      if (zoom >= 5) rivers.addTo(map); else rivers.remove();
+    };
+    map.on('zoomend', updateDetail);
+    updateDetail();
+  }
 
   // About / legend popover
   const infoBtn = document.getElementById('info-btn');
