@@ -45,7 +45,8 @@ Then open <http://localhost:8080>.
 
 - **Vanilla HTML / CSS / JS** in a single `index.html`.
 - **Leaflet** for the map (loaded via CDN).
-- **Natural Earth** basemap (public domain), self-hosted in `data/basemap.json` — no tile server or API key.
+- **OpenFreeMap** (Positron style) basemap with cities and roads, drawn by MapLibre GL — free, no API key.
+- **Natural Earth** backup basemap (public domain), self-hosted in `data/basemap.json`, shown if OpenFreeMap can't load.
 - **Hand-curated JSON** as the data store — no DB, no build, no framework.
 
 ## 📊 Data files
@@ -57,7 +58,7 @@ All under `data/`:
 | `grapes.json` | 33 | Grape varieties in WSET L2 scope (LO3 principal, LO4 regional, LO5 sparkling) |
 | `regions.json` | 125 | Countries, regions, sub-regions, and appellations in scope |
 | `labelTerms.json` | 45 | Label-vocabulary terms (AOC, Riserva, Fino, Brut, etc.) |
-| `basemap.json` | — | Simplified Natural Earth 1:10m countries, lakes and rivers (TopoJSON, public domain) |
+| `basemap.json` | — | Backup map: simplified Natural Earth 1:10m countries, lakes and rivers (TopoJSON, public domain) |
 | `types.ts` | — | TypeScript schema documenting the data shape |
 
 `types.ts` is reference documentation, not compiled. The JSON files are the source of truth.
@@ -89,6 +90,7 @@ Reference mode only — no quiz mode yet.
 ## ⚖️ License
 
 - **Code** (`index.html` + any future source files): [MIT](LICENSE).
-- **Basemap** (`data/basemap.json`): [Natural Earth](https://www.naturalearthdata.com/), public domain.
+- **Basemap**: [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/), data from [OpenStreetMap](https://www.openstreetmap.org/copyright).
+- **Backup basemap** (`data/basemap.json`): [Natural Earth](https://www.naturalearthdata.com/), public domain.
 - **Data** (all other `data/*.json`): study notes derived from copyrighted WSET Level 2 materials and not licensed for redistribution. Use as a personal study reference; verify against the original WSET sources for anything authoritative.
 - This project is **not affiliated with or endorsed by WSET**.
