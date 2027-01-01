@@ -43,7 +43,7 @@
     "parent": "bordeaux",
     "type": "sub-region",
     "giClass": "AOC",
-    "center": [-0.85, 45.40],
+    "center": [-0.94, 45.34],
     "climate": "moderate",
     "principalGrapes": ["cabernet-sauvignon","merlot"],
     "regionalGrapes": [],
@@ -319,7 +319,7 @@
     "climate": "cool",
     "principalGrapes": ["sauvignon-blanc"],
     "regionalGrapes": [],
-    "styleNotes": "Top Loire Sauvignon Blanc AOC, eastern bank of the river. Cool climate gives high acidity, citrus, stone fruit and herbaceous/grassy notes, sometimes with a flinty mineral character."
+    "styleNotes": "Top Loire Sauvignon Blanc AOC, western bank of the river. Cool climate gives high acidity, citrus, stone fruit and herbaceous/grassy notes, sometimes with a flinty mineral character."
   },
   {
     "id": "pouilly-fume",
@@ -332,7 +332,7 @@
     "climate": "cool",
     "principalGrapes": ["sauvignon-blanc"],
     "regionalGrapes": [],
-    "styleNotes": "Loire Sauvignon Blanc AOC opposite Sancerre on the western bank. Similar style to Sancerre, often noted for a smoky/flinty character."
+    "styleNotes": "Loire Sauvignon Blanc AOC opposite Sancerre on the eastern bank. Similar style to Sancerre, often noted for a smoky/flinty character."
   },
   {
     "id": "touraine",
@@ -473,7 +473,7 @@
     "parent": "southern-rhone",
     "type": "appellation",
     "giClass": "AOC",
-    "center": [4.85, 44.10],
+    "center": [4.62, 44.17],
     "climate": "warm",
     "principalGrapes": [],
     "regionalGrapes": ["grenache"],
@@ -579,7 +579,7 @@
     "climate": "cool",
     "principalGrapes": ["riesling"],
     "regionalGrapes": [],
-    "styleNotes": "Northernmost German region. Steep slate slopes above the Mosel river. Cool climate; Riesling here is typically light-bodied with low alcohol and high acidity, often off-dry to medium-sweet, with delicate green apple, lemon and floral character; outstanding ageing potential.",
+    "styleNotes": "Steep slate slopes above the Mosel river. Cool climate; Riesling here is typically light-bodied with low alcohol and high acidity, often off-dry to medium-sweet, with delicate green apple, lemon and floral character; outstanding ageing potential.",
     "labelTerms": ["pradikatswein","kabinett","spatlese","auslese","beerenauslese","trockenbeerenauslese","eiswein","trocken","halbtrocken"]
   },
   {
@@ -792,7 +792,7 @@
     "parent": "piemonte",
     "type": "appellation",
     "giClass": "DOCG",
-    "center": [8.20, 44.90],
+    "center": [8.36, 44.77],
     "climate": "moderate",
     "principalGrapes": [],
     "regionalGrapes": ["barbera"],
@@ -821,7 +821,7 @@
     "climate": "moderate",
     "principalGrapes": ["pinot-grigio"],
     "regionalGrapes": [],
-    "styleNotes": "Italian DOC covering Veneto, Friuli-Venezia Giulia and Trentino-Alto Adige. The largest premium origin for Italian-style Pinot Grigio — dry, light-bodied, simple to medium-complex, with green fruit and citrus."
+    "styleNotes": "North-east Italy, with many wines from Veneto. High-volume, inexpensive Pinot Grigio — dry, light-bodied, unoaked and simple, with green fruit, citrus and a short finish. Usually acceptable to good quality."
   },
   {
     "id": "friuli-venezia-giulia",
@@ -834,7 +834,7 @@
     "climate": "moderate",
     "principalGrapes": ["pinot-grigio"],
     "regionalGrapes": [],
-    "styleNotes": "North-east Italy at the foot of the Alps, bordering Slovenia. Cooler than Veneto, hilly. Premium Pinot Grigio with more concentration and complexity than basic Italian-style Pinot Grigio."
+    "styleNotes": "North-east Italy at the foot of the Alps, bordering Slovenia. Cooler than Veneto, hilly. Premium Pinot Grigio, fuller-bodied and more complex than basic Italian-style Pinot Grigio."
   },
   {
     "id": "soave",
@@ -911,7 +911,7 @@
     "parent": "tuscany",
     "type": "appellation",
     "giClass": "DOCG",
-    "center": [11.30, 43.50],
+    "center": [11.05, 43.65],
     "climate": "warm",
     "principalGrapes": [],
     "regionalGrapes": ["sangiovese"],
@@ -1014,7 +1014,7 @@
     "country": "Italy",
     "parent": "italy",
     "type": "region",
-    "center": [16.50, 40.50],
+    "center": [17.40, 40.50],
     "climate": "warm",
     "principalGrapes": [],
     "regionalGrapes": ["zinfandel"],
@@ -1031,7 +1031,7 @@
     "climate": "warm",
     "principalGrapes": [],
     "regionalGrapes": ["montepulciano"],
-    "styleNotes": "Abruzzo DOC. Medium- to full-bodied red from the Montepulciano grape. Often soft and approachable, with black fruit; good value."
+    "styleNotes": "Abruzzo DOC. Medium- to full-bodied red from the Montepulciano grape. High tannin with black fruit; often good value."
   },
 
   {
@@ -1521,7 +1521,7 @@
     "climate": "cool",
     "principalGrapes": ["pinot-noir"],
     "regionalGrapes": [],
-    "styleNotes": "South Island — the world's southernmost wine region. Cool, dry continental climate. Premium Pinot Noir of outstanding quality."
+    "styleNotes": "South Island — one of the world's southernmost wine regions. Cool, dry continental climate. Premium Pinot Noir of outstanding quality."
   },
   {
     "id": "hawkes-bay",
@@ -1575,7 +1575,7 @@
     "climate": "moderate",
     "principalGrapes": ["muscat"],
     "regionalGrapes": [],
-    "styleNotes": "Piedmont DOCG. Sweet, lightly sparkling wine made from Muscat Blanc à Petits Grains (Moscato Bianco) using the Tank Method. Fermentation is stopped early to retain natural grape sugar and keep alcohol low (typically 5–7% for Asti, 5–6.5% for Moscato d'Asti). Intensely grapey, floral aromatics; sweet but balanced by high acidity. Made for early drinking.",
+    "styleNotes": "Piedmont DOCG. Sweet, fully sparkling wine made from Muscat Blanc à Petits Grains (Moscato Bianco) using the Tank Method. Fermentation is stopped early to retain natural grape sugar and keep alcohol low (typically around 7%). Moscato d'Asti is only lightly sparkling and lower still (around 5%). Intensely grapey, floral aromatics; sweet but balanced by high acidity. Made for early drinking.",
     "labelTerms": []
   },
   {

@@ -74,7 +74,7 @@
     "id": "gran-reserva",
     "name": "Gran Reserva",
     "scope": { "country": "Spain" },
-    "meaning": "Top Spanish ageing classification. For red Rioja: minimum 60 months total ageing including at least 24 months in oak and 36 in bottle.",
+    "meaning": "Top Spanish ageing classification. For red Rioja: minimum 60 months total ageing including at least 24 months in oak and 24 in bottle.",
     "examples": ["Rioja Gran Reserva"]
   },
 

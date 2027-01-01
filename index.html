@@ -1011,7 +1011,7 @@
 
     return `
       <h2>${g.name}${g.alternateName ? ` <span style="color:#8b8273;font-weight:400;">/ ${g.alternateName}</span>` : ''}</h2>
-      <div class="subtitle">Chapter ${g.syllabus.chapter} · Session ${g.syllabus.session} · ${cat} grape (LO${g.syllabus.learningOutcome})</div>
+      <div class="subtitle">Chapter ${g.syllabus.chapter} · ${g.syllabus.session ? `Session ${g.syllabus.session} · ` : ''}${cat} grape (LO${g.syllabus.learningOutcome})</div>
       <div class="meta">${meta}</div>
 
       <div class="section">
@@ -1060,6 +1060,7 @@
 
     const principal = linkedGrapes.filter(g => g.syllabus.category === 'principal');
     const regional = linkedGrapes.filter(g => g.syllabus.category === 'regional');
+    const sparkling = linkedGrapes.filter(g => g.syllabus.category === 'sparkling');
 
     const grapeChip = g => {
       const dot = g.kind === 'black' ? '#5d2330' : '#d4b94e';
@@ -1074,7 +1075,7 @@
         const parentName = r.parent ? (regionById[r.parent]?.name || '') : '';
         return `<li data-region-id="${r.id}">
           <div class="region-name">${r.name}</div>
-          <div class="region-meta">${parentName ? parentName + ' · ' : ''}${r.giClass || ''}${r.climate ? ' · ' + r.climate : ''}</div>
+          <div class="region-meta">${[parentName, r.giClass, r.climate].filter(Boolean).join(' · ')}</div>
           ${r.styleNotes ? `<div class="region-style">${r.styleNotes}</div>` : ''}
         </li>`;
       }).join('');
@@ -1091,6 +1092,11 @@
       ${regional.length ? `<div class="section">
         <h3>Regional grapes here</h3>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">${regional.map(grapeChip).join('')}</div>
+      </div>` : ''}
+
+      ${sparkling.length ? `<div class="section">
+        <h3>Sparkling grapes here</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">${sparkling.map(grapeChip).join('')}</div>
       </div>` : ''}
 
       <div class="section">
