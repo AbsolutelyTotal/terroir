@@ -96,14 +96,14 @@
     "id": "kabinett",
     "name": "Kabinett",
     "scope": { "country": "Germany" },
-    "meaning": "Lightest of the six German Prädikat categories. From regularly ripe grapes; can range from dry to off-dry. Often the lightest-bodied, lowest-alcohol style in a producer's range.",
+    "meaning": "Lightest of the six German Prädikat categories. Many have some sweetness, but dry styles are also made. Typically light-bodied, with delicate green apple, lime and blossom.",
     "examples": ["Mosel Riesling Kabinett"]
   },
   {
     "id": "spatlese",
     "name": "Spätlese",
     "scope": { "country": "Germany" },
-    "meaning": "Late-harvest Prädikat. Riper grapes than Kabinett; can be dry to sweet.",
+    "meaning": "Late-harvest Prädikat. Riper grapes than Kabinett, giving more concentrated flavours and a fuller body. Many have some sweetness, but dry styles are also made.",
     "examples": ["Mosel Riesling Spätlese"]
   },
   {
@@ -117,7 +117,7 @@
     "id": "beerenauslese",
     "name": "Beerenauslese (BA)",
     "scope": { "country": "Germany" },
-    "meaning": "Sweet Prädikat made from individually selected botrytis-affected berries. Always sweet, concentrated.",
+    "meaning": "Sweet Prädikat made from selected bunches or berries concentrated by botrytis. Always sweet, concentrated.",
     "examples": ["Mosel Riesling Beerenauslese"]
   },
   {
